@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LA4YOU Payment</title>
+  <style>
+    /* Global */
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0a0a0a;
+      color: #f0f0f0;
+    }
+    .container {
+      max-width: 600px;
+      margin: 60px auto;
+      padding: 20px;
+      background: #111;
+      border-radius: 14px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.6);
+      text-align: center;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 24px;
+      color: #fff;
+    }
+    p {
+      margin: 8px 0;
+      color: #bbb;
+    }
+
+    /* Payment box */
+    .payment-box {
+      background: #1a1a1a;
+      padding: 20px;
+      border-radius: 10px;
+      margin-top: 20px;
+      border: 1px solid #222;
+    }
+    .payment-number {
+      font-size: 20px;
+      font-weight: bold;
+      margin: 10px 0;
+      letter-spacing: 1px;
+    }
+    .owner {
+      font-size: 14px;
+      color: #888;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      margin: 10px 6px;
+      padding: 12px 20px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    .btn-copy {
+      background: linear-gradient(90deg, #4f46e5, #9333ea);
+      color: #fff;
+    }
+    .btn-copy:hover {
+      opacity: 0.9;
+    }
+    .btn-pay {
+      background: linear-gradient(90deg, #ec4899, #ef4444);
+      color: #fff;
+    }
+    .btn-pay:hover {
+      opacity: 0.9;
+    }
+
+    /* Loading overlay */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      z-index: 999;
+      display: none;
+    }
+    .spinner {
+      width: 60px;
+      height: 60px;
+      border: 6px solid rgba(255,255,255,0.1);
+      border-top: 6px solid #9333ea;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-bottom: 15px;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .loading-text {
+      color: #ddd;
+      font-size: 16px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #22c55e;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      display: none;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>💳 Payment LA4YOU</h1>
+    <p>Silakan transfer ke nomor berikut:</p>
+
+    <div class="payment-box">
+      <div class="payment-number" id="payNumber">085879616788</div>
+      <div class="owner">A/N AKBAR</div>
+      <button class="btn btn-copy" onclick="copyNumber()">Salin Nomor</button>
+      <button class="btn btn-pay" onclick="startPayment()">Bayar</button>
+    </div>
+  </div>
+
+  <!-- Overlay loading -->
+  <div class="overlay" id="overlay">
+    <div class="spinner"></div>
+    <div class="loading-text">Sedang memproses pembayaran...</div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">Nomor berhasil disalin!</div>
+
+  <script>
+    function copyNumber() {
+      const num = document.getElementById("payNumber").textContent;
+      navigator.clipboard.writeText(num).then(() => {
+        const toast = document.getElementById("toast");
+        toast.style.display = "block";
+        setTimeout(() => { toast.style.display = "none"; }, 2000);
+      });
+    }
+
+    function startPayment() {
+      const overlay = document.getElementById("overlay");
+      overlay.style.display = "flex";
+
+      setTimeout(() => {
+        overlay.style.display = "none";
+        alert("Pembayaran diproses. Silakan cek aplikasi dompet digital Anda.");
+      }, 3000);
+    }
+  </script>
+</body>
+</html>
